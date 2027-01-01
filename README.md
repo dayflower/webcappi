@@ -38,6 +38,37 @@ before making it available to other callers. An API guide is also available at
 Chromium's sandbox is enabled by default. If startup reports `No usable sandbox`,
 see the [host policy setup](deploy/sandbox/README.md).
 
+## Agent skill
+
+The [Webcappi skill](skills/webcappi/) follows the
+[Agent Skills specification](https://agentskills.io/specification). It captures
+pages using the published Docker image and saves the PNG in your project. The
+agent needs Bash and access to a running Docker daemon.
+
+To install it, copy the entire `skills/webcappi/` directory, including `scripts/`,
+to your agent's skills directory. These paths are relative to the root of the
+project where you want to use the skill.
+
+| Agent | Project install path | Invoke |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/webcappi/` | `/webcappi` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) | `.agents/skills/webcappi/` | `$webcappi` |
+
+Codex users can also paste this into Codex to install the skill for personal use:
+
+```text
+$skill-installer Install skills/webcappi from https://github.com/dayflower/webcappi.
+```
+
+Once installed, ask your agent:
+
+```text
+Use the webcappi skill to capture https://example.com at 390 × 844 and save it as mobile.png.
+```
+
+See the [skill instructions](skills/webcappi/SKILL.md) for local development
+servers, full-page captures, and readiness selectors.
+
 ## HTTP API
 
 ### Capture a URL
